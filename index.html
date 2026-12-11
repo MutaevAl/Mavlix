@@ -25,95 +25,98 @@ body {
 }
 
 header {
-    min-height: 260px;
+    min-height: 280px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 40px 20px;
     border-bottom: 1px solid #363636;
+    padding: 40px 20px;
 }
 
 .logo {
-    font-size: 46px;
-    letter-spacing: 12px;
+    font-size: 48px;
+    letter-spacing: 13px;
     font-weight: 300;
     color: #e5e5e5;
+    animation: fade 1.2s ease;
 }
 
 header p {
     color: #777;
-    letter-spacing: 4px;
-    font-size: 11px;
-    margin-top: 10px;
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-top: 12px;
 }
 
 nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
     padding: 20px 10px;
     border-bottom: 1px solid #222;
     position: sticky;
     top: 0;
-    background: rgba(8,8,8,0.95);
+    background: rgba(8,8,8,.95);
+    backdrop-filter: blur(12px);
     z-index: 10;
-    backdrop-filter: blur(10px);
 }
 
 nav a {
     color: #999;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
     transition: .3s;
 }
 
 nav a:hover {
-    color: white;
+    color: #fff;
 }
 
 main {
     max-width: 850px;
     margin: auto;
-    padding: 30px 18px;
+    padding: 40px 18px;
 }
 
 section {
     background: #151515;
     border: 1px solid #363636;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
-    transition: .3s;
-    animation: appear .7s ease;
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 22px;
+    transition: .4s;
+    animation: fade .8s ease;
 }
 
 section:hover {
-    border-color: #777;
+    border-color: #888;
+    transform: translateY(-2px);
 }
 
 h2 {
     color: #e0e0e0;
-    font-size: 17px;
-    letter-spacing: 3px;
+    font-size: 15px;
+    letter-spacing: 4px;
     font-weight: 400;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     text-transform: uppercase;
 }
 
 p, li {
     color: #999;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 ul {
-    padding-left: 20px;
+    padding-left: 19px;
 }
 
 li {
-    margin-bottom: 9px;
+    margin-bottom: 12px;
 }
 
 a {
@@ -122,24 +125,25 @@ a {
 
 .button {
     display: inline-block;
-    margin-top: 15px;
-    padding: 10px 20px;
+    margin-top: 18px;
+    padding: 11px 24px;
     border: 1px solid #777;
-    border-radius: 6px;
+    border-radius: 4px;
     color: #ddd;
     text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 2px;
-    transition: .3s;
+    font-size: 10px;
+    letter-spacing: 3px;
+    transition: .4s;
 }
 
 .button:hover {
     background: #ddd;
     color: #080808;
+    border-color: #ddd;
 }
 
 .admin {
-    padding: 12px 0;
+    padding: 15px 0;
     border-bottom: 1px solid #292929;
 }
 
@@ -149,315 +153,25 @@ a {
 
 .admin strong {
     color: #ddd;
-    font-weight: 400;
-}
-
-footer {
-    text-align: center;
-    padding: 35px 15px;
-    border-top: 1px solid #292929;
-    color: #555;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">MAVLIX</div>
-    <p>OFFICIAL COMMUNITY</p>
-</header>
-
-<nav>
-    <a href="#about">ABOUT</a>
-    <a href="#rules">RULES</a>
-    <a href="#cleaning">CLEANING</a>
-    <a href="#admins">ADMINS</a>
-    <a href="#join">JOIN</a>
-</nav>
-
-<main>
-
-<section id="about">
-    <h2>About us</h2>
-    <p>
-        MAVLIX — community built on communication,
-        activity and mutual respect.
-        Welcome to our official page.
-    </p>
-</section>
-
-<section id="rules">
-    <h2>Rules</h2>
-    <ul>
-        <li>Уважайте участников сообщества.</li>
-        <li>Запрещены оскорбления и провокации.</li>
-        <li>Не распространяйте личную информацию.</li>
-        <li>Соблюдайте правила администрации.</li>
-        <li>Не создавайте конфликты без причины.</li>
-        <li>РЖ запрещено.</li>
-        <li>В день можно только 5 шепталок. не больше.</li>
-    </ul>
-</section>
-
-<section id="cleaning">
-    <h2>Cleaning</h2>
-    <ul>
-        <li>Норма: 40/280.</li>
-        <li>Чистка проводится по воскресеньям в 19:00 МСК.</li>
-        <li>3 предупреждения — исключение.</li>
-        <li>Неактивность 3 дня — исключение.</li>
-        <li>Максимальный отдых — 2 недели.</li>
-        <li>Для участников на отдыхе норма отсутствует.</li>
-    </ul>
-</section>
-
-<section id="admins">
-    <h2>Administration</h2>
-
-    <div class="admin">
-        <strong>OWNER</strong>
-        <p>@vezsxm</p>
-    </div>
-
-    <div class="admin">
-        <strong>ADMIN FOR NEW</strong>
-        <p>@shissad</p>
-    </div>
-
-    <div class="admin">
-        <strong>ADMIN FOR NEW</strong>
-        <p>@Amu1nva</p>
-    </div>
-    
-    <div class="admin">
-        <strong>ADMIN FOR CHAT</strong>
-        <p>@KAIIIANG4L/p>
-    </div>
-</section>
-
-<section id="join">
-    <h2>How to join</h2>
-    <p>
-        Чтобы стать частью MAVLIX, заполните анкету
-        и отправьте её в наш канал.
-    </p>
-    <a class="button" href="https://t.me/MavlixsV">
-        APPLICATION
-    </a>
-</section>
-
-<section>
-    <h2>TikTok</h2>
-    <p>Follow our official TikTok account.</p>
-    <a class="button" href="https://www.tiktok.com/@mavlixsv">
-        @MAVLIXSV
-    </a>
-</section>
-
-<section>
-    <h2>Anonymous messages</h2>
-    <p>Здесь можно оставить анонимное сообщение.</p>
-    <a class="button" href="https://t.me/share/url?url=MAVLIX">
-        SEND MESSAGE
-    </a>
-</section>
-
-<section>
-    <h2>Important</h2>
-    <p>
-        Не принимаются анкеты от профилей:
-        не SKZ, не «не-вирт», без аватара,
-        с пустым профилем, с «рж»,
-        слишком несерьёзных или слишком серьёзных.
-    </p>
-</section>
-
-</main>
-
-<footer>
-    MAVLIX © 2026
-</footer>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAVLIX — Official Community</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #080808;
-    color: #c9c9c9;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
-
-header {
-    min-height: 260px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
-    border-bottom: 1px solid #363636;
-}
-
-.logo {
-    font-size: 46px;
-    letter-spacing: 12px;
-    font-weight: 300;
-    color: #e5e5e5;
-}
-
-header p {
-    color: #777;
-    letter-spacing: 4px;
-    font-size: 11px;
-    margin-top: 10px;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 20px 10px;
-    border-bottom: 1px solid #222;
-    position: sticky;
-    top: 0;
-    background: rgba(8,8,8,0.95);
-    z-index: 10;
-    backdrop-filter: blur(10px);
-}
-
-nav a {
-    color: #999;
-    text-decoration: none;
     font-size: 12px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: white;
-}
-
-main {
-    max-width: 850px;
-    margin: auto;
-    padding: 30px 18px;
-}
-
-section {
-    background: #151515;
-    border: 1px solid #363636;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
-    transition: .3s;
-    animation: appear .7s ease;
-}
-
-section:hover {
-    border-color: #777;
-}
-
-h2 {
-    color: #e0e0e0;
-    font-size: 17px;
-    letter-spacing: 3px;
     font-weight: 400;
-    margin-bottom: 18px;
-    text-transform: uppercase;
-}
-
-p, li {
-    color: #999;
-    font-size: 14px;
-}
-
-ul {
-    padding-left: 20px;
-}
-
-li {
-    margin-bottom: 9px;
-}
-
-a {
-    color: #ddd;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 10px 20px;
-    border: 1px solid #777;
-    border-radius: 6px;
-    color: #ddd;
-    text-decoration: none;
-    font-size: 12px;
     letter-spacing: 2px;
-    transition: .3s;
 }
 
-.button:hover {
-    background: #ddd;
-    color: #080808;
-}
-
-.admin {
-    padding: 12px 0;
-    border-bottom: 1px solid #292929;
-}
-
-.admin:last-child {
-    border: none;
-}
-
-.admin strong {
-    color: #ddd;
-    font-weight: 400;
+.admin p {
+    margin-top: 4px;
 }
 
 footer {
     text-align: center;
-    padding: 35px 15px;
+    padding: 40px 15px;
     border-top: 1px solid #292929;
     color: #555;
-    font-size: 11px;
-    letter-spacing: 3px;
+    font-size: 10px;
+    letter-spacing: 4px;
 }
 
-@keyframes appear {
+@keyframes fade {
     from {
         opacity: 0;
         transform: translateY(15px);
@@ -465,6 +179,21 @@ footer {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    .logo {
+        font-size: 37px;
+        letter-spacing: 10px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    nav {
+        gap: 14px;
     }
 }
 </style>
