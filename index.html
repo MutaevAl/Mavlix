@@ -2,321 +2,239 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAVLIX — Official Community</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #080808;
-    color: #c9c9c9;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
-
-header {
-    min-height: 280px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border-bottom: 1px solid #363636;
-    padding: 40px 20px;
-}
-
-.logo {
-    font-size: 48px;
-    letter-spacing: 13px;
-    font-weight: 300;
-    color: #e5e5e5;
-    animation: fade 1.2s ease;
-}
-
-header p {
-    color: #777;
-    letter-spacing: 5px;
-    font-size: 10px;
-    margin-top: 12px;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    padding: 20px 10px;
-    border-bottom: 1px solid #222;
-    position: sticky;
-    top: 0;
-    background: rgba(8,8,8,.95);
-    backdrop-filter: blur(12px);
-    z-index: 10;
-}
-
-nav a {
-    color: #999;
-    text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 2px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: #fff;
-}
-
-main {
-    max-width: 850px;
-    margin: auto;
-    padding: 40px 18px;
-}
-
-section {
-    background: #151515;
-    border: 1px solid #363636;
-    border-radius: 10px;
-    padding: 28px;
-    margin-bottom: 22px;
-    transition: .4s;
-    animation: fade .8s ease;
-}
-
-section:hover {
-    border-color: #888;
-    transform: translateY(-2px);
-}
-
-h2 {
-    color: #e0e0e0;
-    font-size: 15px;
-    letter-spacing: 4px;
-    font-weight: 400;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-}
-
-p, li {
-    color: #999;
-    font-size: 13px;
-}
-
-ul {
-    padding-left: 19px;
-}
-
-li {
-    margin-bottom: 12px;
-}
-
-a {
-    color: #ddd;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 11px 24px;
-    border: 1px solid #777;
-    border-radius: 4px;
-    color: #ddd;
-    text-decoration: none;
-    font-size: 10px;
-    letter-spacing: 3px;
-    transition: .4s;
-}
-
-.button:hover {
-    background: #ddd;
-    color: #080808;
-    border-color: #ddd;
-}
-
-.admin {
-    padding: 15px 0;
-    border-bottom: 1px solid #292929;
-}
-
-.admin:last-child {
-    border: none;
-}
-
-.admin strong {
-    color: #ddd;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 2px;
-}
-
-.admin p {
-    margin-top: 4px;
-}
-
-footer {
-    text-align: center;
-    padding: 40px 15px;
-    border-top: 1px solid #292929;
-    color: #555;
-    font-size: 10px;
-    letter-spacing: 4px;
-}
-
-@keyframes fade {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>MAVLIX — Official Community</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080808;
+      --panel: #151515;
+      --border: #363636;
+      --text: #ededed;
+      --muted: #858585;
+      --silver: #c9c9c9;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 0 19px 32px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(115,115,115,.09), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
-}
+    .shell { width: 100%; max-width: 520px; margin: 0 auto; }
+    .hero { text-align: center; padding: 72px 0 38px; }
+    .brand {
+      margin: 0;
+      font-size: clamp(42px, 11vw, 58px);
+      font-weight: 300;
+      letter-spacing: .19em;
+      padding-left: .19em;
+    }
+    .tagline {
+      margin: 19px 0 0;
+      color: #777;
+      font-size: 11px;
+      letter-spacing: .42em;
+      padding-left: .42em;
+    }
+    .rule {
+      height: 1px;
+      margin: 0 0 27px;
+      background: linear-gradient(90deg, transparent, #555, transparent);
+    }
+    .menu { display: grid; gap: 13px; }
+    .menu-card {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 112px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 23px;
+      background: linear-gradient(135deg, #191919, #101010);
+      color: var(--text);
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .menu-card:active { background: #242424; border-color: #888; transform: scale(.99); }
+    .number { min-width: 64px; color: #858585; font-size: 23px; font-weight: 300; }
+    .info { flex: 1; min-width: 0; }
+    .name { display: block; font-size: 18px; line-height: 1.35; letter-spacing: 2.2px; font-weight: 400; }
+    .description { display: block; margin-top: 7px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .arrow { margin-left: 10px; color: #aaa; font-size: 29px; font-weight: 200; }
+    .footer { margin: 62px 0 12px; text-align: center; color: #555; font-size: 11px; letter-spacing: .38em; }
 
-@media(max-width:600px) {
-    .logo {
-        font-size: 37px;
-        letter-spacing: 10px;
+    .page { display: none; animation: appear .28s ease both; padding: 3px 1px 25px; }
+    .page.active { display: block; }
+    .back {
+      display: inline-block; margin: 0 0 24px; padding: 10px 0;
+      border: 0; background: transparent; color: #999; cursor: pointer;
+      font-size: 12px; letter-spacing: 2px;
     }
-
-    section {
-        padding: 22px;
+    h2 { margin: 0 0 19px; font-size: 22px; font-weight: 400; letter-spacing: 3px; }
+    .content { color: #c0c0c0; font-size: 14px; line-height: 1.65; white-space: pre-line; }
+    .content strong { color: #f2f2f2; font-weight: 600; }
+    .content p { margin: 0 0 10px; }
+    .link {
+      display: block; margin-top: 10px; padding: 15px 17px;
+      border: 1px solid #393939; border-radius: 13px;
+      background: linear-gradient(135deg, #191919, #101010);
+      color: #e5e5e5; text-decoration: none; font-size: 12px;
+      letter-spacing: 1.5px; transition: background .2s ease;
     }
-
-    nav {
-        gap: 14px;
+    .link:active { background: #252525; }
+    .section-label { margin: 19px 0 5px; color: #aaa; font-size: 13px; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-}
-</style>
+    @media (max-width: 380px) {
+      body { padding-right: 15px; padding-left: 15px; }
+      .hero { padding-top: 62px; }
+      .menu-card { min-height: 101px; padding: 15px; border-radius: 20px; }
+      .number { min-width: 55px; font-size: 21px; }
+      .name { font-size: 15px; letter-spacing: 1.7px; }
+      .description { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="shell">
+    <section id="home">
+      <header class="hero">
+        <h1 class="brand">MAVLIX</h1>
+        <p class="tagline">OFFICIAL COMMUNITY</p>
+      </header>
+      <div class="rule"></div>
 
-<header>
-    <div class="logo">MAVLIX</div>
-    <p>OFFICIAL COMMUNITY</p>
-</header>
+      <nav class="menu" aria-label="Главное меню">
+        <button class="menu-card" type="button" onclick="openPage('rules')">
+          <span class="number">01</span>
+          <span class="info"><span class="name">ПРАВИЛА</span><span class="description">Правила сообщества</span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="menu-card" type="button" onclick="openPage('cleaning')">
+          <span class="number">02</span>
+          <span class="info"><span class="name">ЧИСТКА</span><span class="description">Нормы и ресты</span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="menu-card" type="button" onclick="openPage('admins')">
+          <span class="number">03</span>
+          <span class="info"><span class="name">АДМИНИСТРАЦИЯ</span><span class="description">Состав администрации</span></span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="menu-card" type="button" onclick="openPage('join')">
+          <span class="number">04</span>
+          <span class="info"><span class="name">КАК ПОПАСТЬ В ЧАТ</span><span class="description">Вступление в Mavlix</span></span>
+          <span class="arrow">›</span>
+        </button>
+        <a class="menu-card" href="https://www.tiktok.com/@mavlixsv" target="_blank" rel="noopener noreferrer">
+          <span class="number">05</span>
+          <span class="info"><span class="name">TIKTOK</span><span class="description">Аккаунт сообщества</span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="menu-card" href="https://t.me/poslaniya?start=ooCcJhA0" target="_blank" rel="noopener noreferrer">
+          <span class="number">06</span>
+          <span class="info"><span class="name">АНОНИМНЫЕ СООБЩЕНИЯ</span><span class="description">Связь с сообществом</span></span>
+          <span class="arrow">›</span>
+        </a>
+      </nav>
+      <footer class="footer">MAVLIX • 2026</footer>
+    </section>
 
-<nav>
-    <a href="#about">ABOUT</a>
-    <a href="#rules">RULES</a>
-    <a href="#cleaning">CLEANING</a>
-    <a href="#admins">ADMINS</a>
-    <a href="#join">JOIN</a>
-</nav>
+    <section id="rules" class="page">
+      <button class="back" type="button" onclick="home()">← НАЗАД</button>
+      <h2>ПРАВИЛА</h2>
+      <div class="content">1. Уважайте участников и администрацию.
+2. Оскорбления, травля и провокации запрещены.
+3. Политика, религия и национальные конфликты не обсуждаются.
+4. Личные конфликты решайте вне общего чата.
+5. Спам и навязчивая реклама запрещены.
+6. РЖ запрещено.
+7. Соблюдайте решения администрации.
+8. В день можно только 5 шепталок.
 
-<main>
+Нарушение правил может повлечь предупреждение, мут или бан.
 
-<section id="about">
-    <h2>About us</h2>
-    <p>
-        MAVLIX — community built on communication,
-        activity and mutual respect.
-        Welcome to our official page.
-    </p>
-</section>
+<strong><em>Не скз, нотвиртики, без авы, пустой профиль, рж, слишком рофлянки, слишком серьезки - просим даже не подавать заявку.</em></strong></div>
+    </section>
 
-<section id="rules">
-    <h2>Rules</h2>
-    <ul>
-        <li>Уважайте участников сообщества.</li>
-        <li>Запрещены оскорбления и провокации.</li>
-        <li>Не распространяйте личную информацию.</li>
-        <li>Соблюдайте правила администрации.</li>
-        <li>Не создавайте конфликты без причины.</li>
-        <li>РЖ запрещено.</li>
-        <li>Соблюдайте установленные ограничения сообщества.</li>
-        <li>В день можно только 5 шепталок. Не больше.</li>
-    </ul>
-</section>
+    <section id="cleaning" class="page">
+      <button class="back" type="button" onclick="home()">← НАЗАД</button>
+      <h2>ЧИСТКА</h2>
+      <div class="content">В первую очередь — <strong>норма 40/280.</strong>
 
-<section id="cleaning">
-    <h2>Cleaning</h2>
-    <ul>
-        <li>Норма: 40/280.</li>
-        <li>Чистка проводится по воскресеньям в 19:00 МСК.</li>
-        <li>3 предупреждения — исключение.</li>
-        <li>Неактивность 3 дня — исключение.</li>
-        <li>Максимальный отдых — 2 недели.</li>
-        <li>Для участников на отдыхе норма отсутствует.</li>
-    </ul>
-</section>
+Чистка проводится каждое воскресенье в <strong>19:00 по МСК.</strong>
 
-<section id="admins">
-    <h2>Administration</h2>
+3 преда — автоматический бан.
+Неактивность 3 дня — кик.
 
-    <div class="admin">
-        <strong>OWNER</strong>
-        <p>@vezsxm</p>
-    </div>
+Рест можно брать только у влд, предварительно уточнив все детали и указав причину.
 
-    <div class="admin">
-        <strong>ADMIN</strong>
-        <p>@shissad</p>
-    </div>
+Максимальная продолжительность реста — <strong>2 недели.</strong>
+Для рестников норма отсутствует.</div>
+    </section>
 
-    <div class="admin">
-        <strong>ADMIN</strong>
-        <p>@Amu1nva</p>
-    </div>
+    <section id="admins" class="page">
+      <button class="back" type="button" onclick="home()">← НАЗАД</button>
+      <h2>АДМИНИСТРАЦИЯ</h2>
+      <div class="content">Владелец проекта:</div>
+      <a class="link" href="https://t.me/vezsxm" target="_blank" rel="noopener noreferrer">@vezsxm</a>
 
-    <div class="admin">
-        <strong>АДМИН ПО ЧАТУ</strong>
-        <p>@KAIIIANG4L</p>
-    </div>
-</section>
+      <div class="section-label">Администраторы по нью:</div>
+      <a class="link" href="https://t.me/shissad" target="_blank" rel="noopener noreferrer">@shissad</a>
+      <a class="link" href="https://t.me/Amu1nva" target="_blank" rel="noopener noreferrer">@Amu1nva</a>
 
-<section id="join">
-    <h2>How to join</h2>
-    <p>
-        Чтобы стать частью MAVLIX, заполните анкету
-        и отправьте её в наш канал.
-    </p>
-    <a class="button" href="https://t.me/MavlixsV">
-        APPLICATION
-    </a>
-</section>
+      <div class="section-label">Администратор по чату:</div>
+      <a class="link" href="https://t.me/KAIIIANG4L" target="_blank" rel="noopener noreferrer">@KAIIIANG4L</a>
 
-<section>
-    <h2>TikTok</h2>
-    <p>Follow our official TikTok account.</p>
-    <a class="button" href="https://www.tiktok.com/@mavlixsv">
-        @MAVLIXSV
-    </a>
-</section>
+      <div class="section-label">Монтаж:</div>
+      <a class="link" href="https://t.me/Amg212MERSALI" target="_blank" rel="noopener noreferrer">Связаться</a>
+    </section>
 
-<section>
-    <h2>Anonymous messages</h2>
-    <p>Здесь можно оставить анонимное сообщение.</p>
-    <a class="button" href="https://t.me/share/url?url=MAVLIX">
-        SEND MESSAGE
-    </a>
-</section>
+    <section id="join" class="page">
+      <button class="back" type="button" onclick="home()">← НАЗАД</button>
+      <h2>КАК ПОПАСТЬ В ЧАТ</h2>
+      <div class="content">Чтобы стать частью MAVLIX, выполни несколько шагов:
 
-<section>
-    <h2>Important</h2>
-    <p>
-        Не принимаются анкеты от профилей:
-        не SKZ, не «не-вирт», без аватара,
-        с пустым профилем, с «рж»,
-        слишком несерьёзных или слишком серьёзных.
-    </p>
-</section>
+01. Подпишись на наш канал.</div>
+      <a class="link" href="https://t.me/+KULAQRUM3EIyYzQy" target="_blank" rel="noopener noreferrer">ПЕРЕЙТИ В КАНАЛ</a>
 
-</main>
+      <div class="content" style="margin-top:17px;">02. Ознакомься с правилами проекта.
+03. Заполни анкету.</div>
+      <a class="link" href="https://t.me/MavlixsV" target="_blank" rel="noopener noreferrer">КАНАЛ С АНКЕТАМИ</a>
 
-<footer>
-    MAVLIX © 2026
-</footer>
+      <div class="content" style="margin-top:17px;">04. Отправь заполненную анкету администратору.
+05. Подай заявку на вступление в чат.</div>
+      <a class="link" href="https://t.me/+gwOc3zCSSXMwMzky" target="_blank" rel="noopener noreferrer">ПЕРЕЙТИ В ЧАТ</a>
+    </section>
+  </main>
 
+  <script>
+    function openPage(id) {
+      document.getElementById('home').style.display = 'none';
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      const selected = document.getElementById(id);
+      if (selected) selected.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function home() {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('home').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 </body>
 </html>
