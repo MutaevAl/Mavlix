@@ -4,678 +4,527 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#080808">
 <title>MAVLIX — Official Community</title>
 
 <style>
 *{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080808;color:#eee;font-family:Arial,sans-serif}
+body{overflow-x:hidden;min-height:100vh}
 
-html{scroll-behavior:smooth}
-
-body{
- margin:0;
- min-height:100vh;
- background:#000;
- color:#fff;
- font-family:Arial,Helvetica,sans-serif;
- overflow-x:hidden;
-}
-
-/* VIDEO INTRO */
-
+/* VIDEO BACKGROUND */
 #intro{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- object-fit:cover;
- background:#000;
- z-index:100;
- opacity:1;
- transition:opacity 1.5s ease;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  background:#080808;
+}
+.video-shade{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  background:rgba(0,0,0,.43);
+  pointer-events:none;
+}
+#dots{
+  position:fixed;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  overflow:hidden;
+}
+.dot{
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#fff;
+  opacity:0;
+  box-shadow:0 0 7px rgba(255,255,255,.9);
+  animation:floatDot linear infinite;
+}
+@keyframes floatDot{
+  0%{transform:translateY(25px);opacity:0}
+  15%{opacity:.7}
+  85%{opacity:.5}
+  100%{transform:translateY(-65px);opacity:0}
 }
 
-#intro.finished{
- opacity:0;
- pointer-events:none;
- visibility:hidden;
+/* MAIN */
+.shell{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:540px;
+  margin:auto;
+  padding:0 20px 30px;
 }
-
-#playIntro{
- display:none;
- position:fixed;
- z-index:110;
- left:50%;
- top:50%;
- transform:translate(-50%,-50%);
- background:#000;
- color:#fff;
- border:1px solid #fff;
- padding:15px 25px;
- letter-spacing:2px;
+#home{
+  min-height:100vh;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1.5s ease,visibility 1.5s;
 }
+#home.visible{opacity:1;visibility:visible}
 
-/* PARTICLES */
-
-#particles{
- position:fixed;
- inset:0;
- overflow:hidden;
- pointer-events:none;
- z-index:1;
+.hero{
+  text-align:center;
+  padding-top:clamp(115px,21vh,190px);
+  transition:padding .8s ease;
 }
-
-.particle{
- position:absolute;
- width:3px;
- height:3px;
- border-radius:50%;
- background:#fff;
- box-shadow:0 0 7px #fff;
- animation:float linear infinite;
+.pre-title{
+  font-size:10px;
+  letter-spacing:3px;
+  color:#bdbdbd;
+  font-weight:300;
+  margin-bottom:9px;
 }
-
-@keyframes float{
- 0%{transform:translateY(20px);opacity:0}
- 20%{opacity:.8}
- 80%{opacity:.6}
- 100%{transform:translateY(-100vh);opacity:0}
-}
-
-/* PAGE */
-
-.page{
- position:relative;
- z-index:2;
- width:min(440px,100%);
- min-height:100vh;
- margin:auto;
- padding:30px 20px 25px;
- display:flex;
- flex-direction:column;
- align-items:center;
-}
-
-/* HEADER */
-
-.header{
- text-align:center;
- width:100%;
- margin-bottom:35px;
- opacity:0;
- transform:translateY(-10px);
- transition:1.5s ease;
-}
-
-body.ready .header{
- opacity:1;
- transform:translateY(0);
-}
-
-.copyright{
- font-size:11px;
- letter-spacing:2px;
-}
-
 .brand{
- margin-top:9px;
- font-size:16px;
- letter-spacing:3px;
+  font-size:clamp(23px,6vw,30px);
+  letter-spacing:7px;
+  font-weight:300;
+  margin:0;
+  padding-left:7px;
 }
-
-/* MENU */
-
 .menu-frame{
- width:min(290px,100%);
- padding:14px;
- border:1px solid #fff;
- background:#000;
- opacity:0;
- transform:translateY(15px);
- transition:1.5s ease;
+  width:100%;
+  margin:75px auto 0;
+  padding:18px;
+  border:1px solid rgba(255,255,255,.55);
+  background:rgba(0,0,0,.13);
+  transition:margin .8s ease,opacity 1.4s ease;
 }
-
-body.ready .menu-frame{
- opacity:1;
- transform:translateY(0);
-}
-
 .menu{
- display:flex;
- flex-direction:column;
- gap:12px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
-
-/* KEYS */
-
-.key{
- width:100%;
- min-height:45px;
- display:flex;
- align-items:center;
- justify-content:center;
- border:1px solid #fff;
- background:#000;
- color:#fff;
- font-size:13px;
- font-weight:bold;
- letter-spacing:1px;
- text-align:center;
- text-decoration:none;
- cursor:pointer;
- box-shadow:0 3px 0 #777;
- transition:transform .12s,background .12s,color .12s,box-shadow .12s;
+.menu-btn{
+  min-height:63px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 7px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:0;
+  background:rgba(5,5,5,.25);
+  color:#eee;
+  font-size:12px;
+  letter-spacing:1.2px;
+  text-align:center;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease,
+             transform .18s ease,border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
 }
-
-.key:active,
-.key.pressed{
- transform:translateY(3px);
- box-shadow:0 0 0 #777;
- background:#fff;
- color:#000;
+.menu-btn:active,.menu-btn.pressed{
+  background:#fff;
+  color:#080808;
+  border-color:#fff;
+  transform:translateY(3px) scale(.98);
 }
-
-.key.active{
- background:#fff;
- color:#000;
- box-shadow:0 0 10px #aaa;
+.menu-btn:last-child{
+  grid-column:1 / 3;
+  width:62%;
+  justify-self:center;
+  min-height:58px;
 }
-
-.key.seven{
- min-height:53px;
- font-size:14px;
-}
-
-/* CAT PAW */
-
-#paw{
- position:fixed;
- z-index:20;
- width:110px;
- height:120px;
- object-fit:contain;
- pointer-events:none;
- opacity:0;
- left:0;
- top:0;
- transform:translate(-50%,-50%) rotate(-20deg);
- transition:
- left .45s ease,
- top .45s ease,
- opacity .2s ease,
- transform .2s ease;
-}
-
-#paw.touching{
- transform:translate(-50%,-40%) rotate(-8deg) scale(.88);
-}
-
-/* SECTIONS */
-
-.panel{
- display:none;
- width:100%;
- margin-top:22px;
- padding:22px 18px;
- border:1px solid #fff;
- background:#000;
- line-height:1.65;
-}
-
-.panel.show{
- display:block;
- animation:appear .6s ease both;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.panel h2{
- margin:0 0 20px;
- text-align:center;
- font-size:18px;
- letter-spacing:3px;
- text-shadow:0 0 8px #fff;
-}
-
-.panel h3{
- margin:22px 0 9px;
- font-size:13px;
- letter-spacing:2px;
-}
-
-.panel p{
- font-size:13px;
- margin:9px 0;
-}
-
-.separator{
- height:1px;
- width:100%;
- background:#fff;
- margin:20px 0;
- box-shadow:0 0 7px #fff;
-}
-
-/* ADMINISTRATION */
-
-.admin{
- margin:20px 0;
-}
-
-.role{
- color:#aaa;
- font-size:11px;
- letter-spacing:2px;
- margin-bottom:5px;
-}
-
-.admin a{
- color:#fff;
- text-decoration:none;
- font-size:17px;
- font-weight:bold;
-}
-
-/* CLEANING */
-
-.numbers{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin:12px 0 20px;
-}
-
-.number{
- border:1px solid #fff;
- padding:14px 5px;
- text-align:center;
-}
-
-.number span{
- display:block;
- font-size:12px;
- margin-bottom:8px;
-}
-
-.number strong{
- font-size:28px;
- text-shadow:0 0 8px #fff;
-}
-
-/* LINKS */
-
-.glow{
- color:#fff;
- text-decoration:none;
- font-weight:bold;
- border-bottom:1px solid #fff;
- text-shadow:0 0 7px #fff,0 0 13px #aaa;
-}
-
-/* CHAT */
-
-.chat-area{
- display:flex;
- justify-content:center;
- margin-top:25px;
-}
-
-.chat-button{
- width:170px;
-}
-
-/* FOOTER */
-
 .footer{
- width:100%;
- text-align:center;
- margin-top:auto;
- padding-top:40px;
- font-size:11px;
- letter-spacing:0;
- opacity:0;
- transition:1.5s;
+  margin:42px 0 0;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#bdbdbd;
 }
 
-body.ready .footer{
- opacity:1;
+/* PAW ANIMATION */
+#paw{
+  position:fixed;
+  z-index:20;
+  width:92px;
+  height:105px;
+  left:0;
+  top:0;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-150px,-150px) rotate(-25deg);
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.8));
+}
+#paw svg{width:100%;height:100%;overflow:visible}
+#paw.run{
+  opacity:1;
+  transition:transform .48s cubic-bezier(.2,.8,.25,1),opacity .15s;
+}
+#paw.tap{
+  transition:transform .16s ease;
 }
 
-@media(max-width:360px){
- .page{padding-left:14px;padding-right:14px}
- .panel{padding:18px 13px}
+/* PAGES */
+.page{
+  display:none;
+  min-height:100vh;
+  padding:70px 2px 35px;
+  opacity:0;
+}
+.page.active{
+  display:block;
+  animation:pageIn .65s ease forwards;
+}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(13px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.back{
+  background:none;
+  border:0;
+  color:#aaa;
+  font-size:11px;
+  letter-spacing:2px;
+  padding:12px 0;
+  margin-bottom:28px;
+  cursor:pointer;
+}
+h2{
+  font-size:21px;
+  font-weight:400;
+  letter-spacing:3px;
+  margin:0 0 25px;
+}
+.content{
+  color:#d0d0d0;
+  font-size:13px;
+  line-height:1.8;
+  white-space:pre-line;
+}
+.content strong{color:#fff}
+.section-label{
+  color:#aaa;
+  font-size:12px;
+  margin:23px 0 7px;
+  letter-spacing:1px;
+}
+.link{
+  display:block;
+  padding:14px 15px;
+  margin-top:12px;
+  border:1px solid #555;
+  color:#eee;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:1.5px;
+  text-align:center;
+  background:rgba(0,0,0,.2);
+  transition:.2s;
+}
+.link:active{background:#fff;color:#000}
+.glow{
+  color:#fff;
+  text-shadow:0 0 7px #fff,0 0 15px rgba(255,255,255,.7);
+}
+.patent{
+  color:#fff;
+  text-shadow:0 0 7px #fff,0 0 17px rgba(255,255,255,.65);
+  margin-bottom:20px;
+}
+.chat-button{
+  margin:30px auto 0;
+  width:65%;
+  display:block;
+  padding:17px;
+  background:transparent;
+  border:1px solid #fff;
+  color:#fff;
+  letter-spacing:3px;
+  text-align:center;
+  text-decoration:none;
+  box-shadow:0 0 9px rgba(255,255,255,.3);
+}
+@media(max-width:380px){
+  .shell{padding-left:15px;padding-right:15px}
+  .menu-frame{padding:13px;margin-top:60px}
+  .menu{gap:11px}
+  .menu-btn{font-size:10px;min-height:58px}
+  .hero{padding-top:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
 
-<!-- VIDEO: MP4 OR MOV -->
-
+<!-- VIDEO -->
 <video id="intro" autoplay muted playsinline webkit-playsinline preload="auto">
- <source src="intro.mp4" type="video/mp4">
- <source src="intro.mov" type="video/quicktime">
+  <source src="intro.mp4" type="video/mp4">
 </video>
+<div class="video-shade"></div>
+<div id="dots"></div>
 
-<button id="playIntro">PLAY VIDEO</button>
-
-<div id="particles"></div>
-
-<img id="paw" src="paw.png" alt="">
-
-<main class="page">
-
-<header class="header">
- <div class="copyright">©PROVEN SAVE CONFERENCE</div>
- <div class="brand">Mavlix.</div>
-</header>
-
-<!-- MAIN MENU -->
-
-<div class="menu-frame">
- <nav class="menu">
-
-  <button class="key" data-panel="rules">1. Rules.</button>
-
-  <button class="key" data-panel="administration">2. Administration.</button>
-
-  <button class="key" data-panel="cleaning">3. Cleaning.</button>
-
-  <button class="key" data-link="https://www.tiktok.com/@mavlixsv">4. TikTok.</button>
-
-  <button class="key" data-link="https://t.me/poslaniya?start=ooCcJhA0">5. Anon.</button>
-
-  <button class="key" data-panel="patent">6. Patent.</button>
-
-  <button class="key seven" data-panel="join">7. КАК ПОПАСТЬ В ЧАТ.</button>
-
- </nav>
+<!-- PAW: DRAWN DIRECTLY IN HTML -->
+<div id="paw">
+<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#111" stroke="#d0d0d0" stroke-width="1.1">
+    <ellipse cx="22" cy="31" rx="13" ry="19" transform="rotate(-25 22 31)"/>
+    <ellipse cx="45" cy="20" rx="13" ry="20" transform="rotate(-8 45 20)"/>
+    <ellipse cx="69" cy="24" rx="13" ry="19" transform="rotate(13 69 24)"/>
+    <ellipse cx="87" cy="43" rx="11" ry="17" transform="rotate(29 87 43)"/>
+    <path d="M12 69 C10 55 25 49 37 56 C46 48 60 49 68 58 C83 53 94 67 89 83 C84 101 69 109 49 108 C28 109 13 95 12 69Z"/>
+  </g>
+  <g fill="#777" stroke="#aaa" stroke-width=".7">
+    <ellipse cx="22" cy="31" rx="5" ry="8" transform="rotate(-25 22 31)"/>
+    <ellipse cx="45" cy="20" rx="5" ry="8" transform="rotate(-8 45 20)"/>
+    <ellipse cx="69" cy="24" rx="5" ry="8" transform="rotate(13 69 24)"/>
+    <ellipse cx="87" cy="43" rx="4" ry="7" transform="rotate(29 87 43)"/>
+    <path d="M29 77 C30 66 40 62 50 68 C59 61 73 69 72 80 C71 91 61 97 50 97 C38 97 28 90 29 77Z"/>
+  </g>
+</svg>
 </div>
 
-<!-- 1. RULES -->
+<main class="shell">
 
-<section class="panel" id="rules">
-<h2>RULES.</h2>
+<section id="home">
+  <header class="hero">
+    <div class="pre-title">©PROVEN SAVE CONFERENCE</div>
+    <h1 class="brand">Mavlix.</h1>
+  </header>
 
-<p>1.0. Все что связывает с вашей реальной жизнью в настоящее время запрещено.</p>
+  <div class="menu-frame">
+    <nav class="menu">
 
-<p>1.1. Конфликты строго запрещены, любой намек на ссору, идите в личные сообщения.</p>
+      <button class="menu-btn" data-page="rules">1. Rules.</button>
+      <button class="menu-btn" data-page="admins">2. Administration.</button>
+      <button class="menu-btn" data-page="cleaning">3. Cleaning.</button>
+      <button class="menu-btn" data-url="https://www.tiktok.com/@mavlixsv">4. TikTok.</button>
+      <button class="menu-btn" data-url="https://t.me/poslaniya?start=ooCcJhA0">5. Anon.</button>
+      <button class="menu-btn" data-page="patent">6. Patent.</button>
+      <button class="menu-btn" data-page="join">7. КАК ПОПАСТЬ В ЧАТ.</button>
 
-<p>1.2. Базовое уважение к администрации и участникам необходимо.</p>
+    </nav>
+  </div>
 
-<p>1.3. Оскорбления, травля, обзываться, провокации, 18+ стикеры, гифки, авы и ненормальная лексика запрещено.</p>
-
-<p>1.4. Спам, реклама и заговоры запрещены.</p>
-
-<p>1.5. Решения администрации не обсуждаются.</p>
-
-<p>1.6. Недовольство высказывается строго админам, не участнику.</p>
-
-<p>1.7. Политика, религия, кровные узы, нация, культура и понятия держим при себе.</p>
-
-<p>1.8. В день нельзя более 5-ти шепталок.</p>
-
-<p>1.9. Споры, недопонимания и упреки. Все это в личных сообщениях.</p>
-
-<p>2.0. Грубить, обзывать, не слушать, игнорировать администрацию строго запрещено.</p>
-
-<div class="separator"></div>
-
-<p>Нарушение правил может повлечь за собой Мут, Варн, Пред и Бан.</p>
-
-<div class="separator"></div>
-
-<p>Не скз, нотвирт, без авы, пустой профиль, слишком рофлянки, слишком серьезные, безответственность, не отвечающие за свои слова. Мы просим вас настоятельно даже не писать и не подавать заявку админам.</p>
+  <footer class="footer">———————Mavlix 2026———————</footer>
 </section>
 
-<!-- 2. ADMINISTRATION -->
+<!-- RULES -->
+<section id="rules" class="page">
+<button class="back" onclick="home()">← НАЗАД</button>
+<h2>RULES.</h2>
+<div class="content">1.0. Все что связывает с вашей реальной жизнью в настоящее время запрещено.
+1.1. Конфликты строго запрещены, любой намек на ссору, идите в личные сообщения.
+1.2. Базовое уважение к администрации и участникам необходимо.
+1.3. Оскорбления, травля, обзываться, провокации, 18+ стикеры, гифки, авы и ненормальная лексика запрещено.
+1.4. Спам, реклама и заговоры запрещены.
+1.5. Решения администрации не обсуждаются.
+1.6. Недовольство высказывается строго админам, не участнику.
+1.7. Политика, религия, кровные узы, нация, культура и понятия держим при себе.
+1.8. В день нельзя более 5-ти шепталок.
+1.9. Споры, недопонимания и упреки. Все это в личных сообщениях.
+2.0. Грубить, обзывать, не слушать, игнорировать администрацию строго запрещено.
 
-<section class="panel" id="administration">
+————————
+
+Нарушение правил может повлечь за собой Мут, Варн, Пред и Бан.
+
+————————
+
+Не скз, нотвирт, без авы, пустой профиль, слишком рофлянки, слишком серьезные, безответственность, не отвечающие за свои слова. Мы просим вас настоятельно даже не писать и не подавать заявку админам.</div>
+</section>
+
+<!-- ADMINISTRATION -->
+<section id="admins" class="page">
+<button class="back" onclick="home()">← НАЗАД</button>
 <h2>ADMINISTRATION.</h2>
 
-<div class="admin">
- <div class="role">ВЛАДЕЛЕЦ</div>
- <a href="https://t.me/vezsxm" target="_blank">Сэм.</a>
-</div>
+<div class="section-label">Владелец</div>
+<a class="link" href="https://t.me/vezsxm">Сэм.</a>
 
-<div class="admin">
- <div class="role">СОВЛАДЕЛЕЦ</div>
- <a href="https://t.me/FuckingALIMKHANN" target="_blank">Алимхан.</a>
-</div>
+<div class="section-label">Совладелец</div>
+<a class="link" href="https://t.me/FuckingALIMKHANN">Алимхан.</a>
 
-<div class="admin">
- <div class="role">АДМИНЫ ПО НЬЮ</div>
- <p><a href="https://t.me/shissad" target="_blank">Кайо.</a></p>
- <p><a href="https://t.me/BABY1XXXDD" target="_blank">Амин.</a></p>
-</div>
+<div class="section-label">Админы по нью</div>
+<a class="link" href="https://t.me/shissad">Кайо.</a>
+<a class="link" href="https://t.me/BABY1XXXDD">Амин.</a>
 
-<div class="admin">
- <div class="role">АДМИН ПО ЧАТУ</div>
- <a href="https://t.me/ares_bc97" target="_blank">Арес.</a>
-</div>
+<div class="section-label">Админ по чату</div>
+<a class="link" href="https://t.me/ares_bc97">Арес.</a>
 </section>
 
-<!-- 3. CLEANING -->
-
-<section class="panel" id="cleaning">
+<!-- CLEANING -->
+<section id="cleaning" class="page">
+<button class="back" onclick="home()">← НАЗАД</button>
 <h2>CLEANING.</h2>
+<div class="content"><strong>NORMA.</strong>
 
-<h3>NORMA.</h3>
+Daytime 40
+Weekly 280
 
-<div class="numbers">
- <div class="number">
-  <span>Daytime</span>
-  <strong>40</strong>
- </div>
- <div class="number">
-  <span>Weekly</span>
-  <strong>280</strong>
- </div>
-</div>
+<strong>CLEANING.</strong>
+Чистка проходит каждое воскресенье в 20:00 по Московскому Часовому Поясу.
 
-<h3>CLEANING.</h3>
+<strong>BAN.</strong>
+3 дня неактив — бан.
+3 преда, автоматический бан.
 
-<p>Чистка проходит каждое воскресенье в 20:00 по Московскому Часовому Поясу.</p>
-
-<h3>BAN.</h3>
-
-<p>3 дня неактив — бан.</p>
-<p>3 преда, автоматический бан.</p>
-
-<h3>REST.</h3>
-
-<p>Рест можно взять у каждого из админов предварительно указав причину.</p>
+<strong>REST.</strong>
+Рест можно взять у каждого из админов предварительно указав причину.</div>
 </section>
 
-<!-- 4. TIKTOK IS DIRECT LINK -->
-
-<!-- 5. ANON IS DIRECT LINK -->
-
-<!-- 6. PATENT -->
-
-<section class="panel" id="patent">
+<!-- PATENT -->
+<section id="patent" class="page">
+<button class="back" onclick="home()">← НАЗАД</button>
 <h2>PATENT.</h2>
+<div class="content">
+<div class="patent">Patent на Mavlix 21.10.2026.</div>
+————————
 
-<p style="font-size:18px;font-weight:bold;text-shadow:0 0 8px white">
-Patent на Mavlix 21.10.2026.
-</p>
-
-<div class="separator"></div>
-
-<p>Если администрация или участники конференции Mavlix увидят похожий ник, по типу Mavli, Mavx, Mavlx, Mvlx, Mvlix, Mlixv. Мы будем вынуждены настоять сменить вас. В случае отказа мы примем нужные меры. Надеемся на понимание.</p>
-</section>
-
-<!-- 7. HOW TO JOIN -->
-
-<section class="panel" id="join">
-<h2>КАК ПОПАСТЬ В ЧАТ.</h2>
-
-<p>1.0. <a class="glow" href="https://t.me/mavlixxm" target="_blank">Подписаться на канал.</a></p>
-
-<p>1.1. Прочитай правила. Их не знание не освобождает вас от ответственности.</p>
-
-<p>1.2. <a class="glow" href="https://t.me/MavlixsV" target="_blank">Заполни Анкету и Подпишись.</a></p>
-
-<p>1.3. Отправь анкету одному из администраторов.</p>
-
-<p>1.4. Подай заявку на вступление в чат после того, как сделаешь все.</p>
-
-<div class="chat-area">
- <a class="key chat-button" href="https://t.me/+gwOc3zCSSXMwMzky" target="_blank">CHAT.</a>
+Если администрация или участники конференции Mavlix увидят похожий ник, по типу Mavli, Mavx, Mavlx, Mvlx, Mvlix, Mlixv. Мы будем вынуждены настоять сменить вас. В случае отказа мы примем нужные меры. Надеемся на понимание.
 </div>
 </section>
 
-<footer class="footer">
-———————Mavlix 2026———————
-</footer>
+<!-- JOIN -->
+<section id="join" class="page">
+<button class="back" onclick="home()">← НАЗАД</button>
+<h2>КАК ПОПАСТЬ В ЧАТ</h2>
+
+<div class="content">1.0. Подписаться на канал.</div>
+<a class="link glow" href="https://t.me/mavlixxm" target="_blank">ПЕРЕЙТИ В КАНАЛ.</a>
+
+<div class="content" style="margin-top:22px">1.1. Прочитай правила. Их не знание не освобождает вас от ответственности.
+1.2. Заполни Анкету и Подпишись.</div>
+<a class="link glow" href="https://t.me/MavlixsV" target="_blank">АНКЕТА.</a>
+
+<div class="content" style="margin-top:22px">1.3. Отправь анкету одному из администраторов.
+1.4. Подай заявку на вступление в чат после того, как сделаешь все.</div>
+
+<a class="chat-button" href="https://t.me/+gwOc3zCSSXMwMzky" target="_blank">CHAT.</a>
+</section>
 
 </main>
 
 <script>
+const video = document.getElementById("intro");
+const homeSection = document.getElementById("home");
+const paw = document.getElementById("paw");
+const dots = document.getElementById("dots");
 
-/* PARTICLES */
-
-const particleArea = document.getElementById("particles");
-
-for(let i=0;i<38;i++){
- const dot=document.createElement("span");
- dot.className="particle";
- dot.style.left=Math.random()*100+"%";
- dot.style.top=Math.random()*100+"%";
- dot.style.animationDuration=(8+Math.random()*15)+"s";
- dot.style.animationDelay=(-Math.random()*20)+"s";
- particleArea.appendChild(dot);
-}
-
-/* VIDEO */
-
-const video=document.getElementById("intro");
-const playButton=document.getElementById("playIntro");
-
-function finishIntro(){
- video.classList.add("finished");
- document.body.classList.add("ready");
- playButton.style.display="none";
-}
-
-video.addEventListener("ended",finishIntro);
-
-video.addEventListener("error",()=>{
- finishIntro();
+/* LAST VIDEO FRAME REMAINS AS BACKGROUND */
+video.addEventListener("ended", () => {
+  video.pause();
+  homeSection.classList.add("visible");
 });
 
-function startVideo(){
- video.play().then(()=>{
-  playButton.style.display="none";
- }).catch(()=>{
-  playButton.style.display="block";
- });
-}
-
-playButton.addEventListener("click",startVideo);
-
-window.addEventListener("load",()=>{
- startVideo();
+/* IF VIDEO CANNOT LOAD, SHOW SITE */
+video.addEventListener("error", () => {
+  homeSection.classList.add("visible");
 });
 
-/* SOUND */
-
-function keySound(){
- try{
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  const ctx=new AudioContext();
-  const osc=ctx.createOscillator();
-  const gain=ctx.createGain();
-
-  osc.type="square";
-  osc.frequency.setValueAtTime(160,ctx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(65,ctx.currentTime+.05);
-
-  gain.gain.setValueAtTime(.035,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.07);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start();
-  osc.stop(ctx.currentTime+.07);
-  osc.onended=()=>ctx.close();
- }catch(e){}
+/* FLOATING WHITE DOTS */
+for(let i=0;i<42;i++){
+  const dot=document.createElement("span");
+  dot.className="dot";
+  dot.style.left=Math.random()*100+"%";
+  dot.style.top=Math.random()*100+"%";
+  dot.style.animationDuration=(5+Math.random()*9)+"s";
+  dot.style.animationDelay=(-Math.random()*12)+"s";
+  dot.style.width=(1+Math.random()*2)+"px";
+  dot.style.height=dot.style.width;
+  dots.appendChild(dot);
 }
 
-/* PAW */
+/* PAW PRESSES THE SELECTED BUTTON */
+let busy=false;
 
-const paw=document.getElementById("paw");
+function movePawTo(x,y,rotation){
+  paw.style.transform=
+    `translate(${x-46}px,${y-50}px) rotate(${rotation}deg)`;
+}
 
-function movePaw(button,callback){
- const rect=button.getBoundingClientRect();
+function openPage(id){
+  document.getElementById("home").style.display="none";
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page=document.getElementById(id);
+  if(page) page.classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+}
 
- paw.style.left=(rect.left+rect.width/2)+"px";
- paw.style.top=(rect.top+rect.height/2)+"px";
- paw.style.opacity="1";
- paw.classList.remove("touching");
+function home(){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("home").style.display="block";
+  window.scrollTo({top:0,behavior:"instant"});
+}
 
- setTimeout(()=>{
-  paw.classList.add("touching");
-  keySound();
+function pawPress(button,action){
+  if(busy)return;
+  busy=true;
+
+  const rect=button.getBoundingClientRect();
+  const targetX=rect.left+rect.width/2;
+  const targetY=rect.top+rect.height/2;
+
+  button.classList.add("pressed");
+
+  paw.style.transition="none";
+  paw.style.opacity="0";
+  movePawTo(window.innerWidth+100,-100,-25);
+
+  requestAnimationFrame(()=>{
+    paw.style.transition="transform .48s cubic-bezier(.2,.8,.25,1),opacity .15s";
+    paw.style.opacity="1";
+    paw.classList.add("run");
+    movePawTo(targetX,targetY,-18);
+  });
 
   setTimeout(()=>{
-   paw.style.opacity="0";
-   paw.classList.remove("touching");
-   if(callback)callback();
-  },300);
+    paw.classList.add("tap");
+    movePawTo(targetX,targetY+9,-18);
+  },490);
 
- },450);
-}
-
-/* BUTTONS */
-
-const buttons=document.querySelectorAll(".key[data-panel],.key[data-link]");
-const panels=document.querySelectorAll(".panel");
-
-buttons.forEach(button=>{
- button.addEventListener("click",()=>{
-
-  if(button.dataset.link){
-   movePaw(button,()=>{
-    window.location.href=button.dataset.link;
-   });
-   return;
-  }
-
-  movePaw(button,()=>{
-
-   const target=document.getElementById(button.dataset.panel);
-   const alreadyOpen=target.classList.contains("show");
-
-   panels.forEach(panel=>panel.classList.remove("show"));
-   buttons.forEach(item=>item.classList.remove("active"));
-
-   if(!alreadyOpen){
-    target.classList.add("show");
-    button.classList.add("active");
+  setTimeout(()=>{
+    paw.style.opacity="0";
+    button.classList.remove("pressed");
 
     setTimeout(()=>{
-     target.scrollIntoView({
-      behavior:"smooth",
-      block:"nearest"
-     });
-    },100);
-   }
+      paw.classList.remove("run","tap");
+      if(action) action();
+      busy=false;
+    },170);
+  },730);
+}
 
+document.querySelectorAll(".menu-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const page=button.dataset.page;
+    const url=button.dataset.url;
+
+    pawPress(button,()=>{
+      if(page) openPage(page);
+      if(url) window.open(url,"_blank");
+    });
   });
- });
 });
 
-/* EXTERNAL LINKS */
-
-document.querySelectorAll("a").forEach(link=>{
- link.addEventListener("click",keySound);
+/* BACK BUTTONS ALSO USE A SIMPLE TRANSITION */
+document.querySelectorAll(".back").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const rect=button.getBoundingClientRect();
+    button.style.opacity=".4";
+    setTimeout(()=>{
+      home();
+      button.style.opacity="1";
+    },180);
+  });
 });
 
+/* TRY TO START VIDEO ON MOBILE */
+window.addEventListener("load",()=>{
+  video.play().catch(()=>{
+    homeSection.classList.add("visible");
+  });
+});
 </script>
 
 </body>
